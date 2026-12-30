@@ -1,0 +1,113 @@
+<div id="stss-settings-root" class="stss-extension-settings">
+  <div class="inline-drawer">
+    <div class="inline-drawer-toggle inline-drawer-header">
+      <b>⚡ 丝滑滚动与主题减负引擎（防卡顿）</b>
+      <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+    </div>
+    <div class="inline-drawer-content">
+      <div class="stss-panel">
+        <label class="stss-check">
+          <input type="checkbox" id="stss-enabled">
+          <span>
+            <b>启用防卡顿加速总开关</b>
+            <small class="stss-desc">关闭后立即撤回所有样式优化并还原已休眠的状态栏，零残留。</small>
+          </span>
+        </label>
+
+        <div class="stss-presets" role="group" aria-label="一键预设档位">
+          <button type="button" class="stss-preset-btn" data-stss-preset="balanced">⚡ 平衡保颜值</button>
+          <button type="button" class="stss-preset-btn" data-stss-preset="turbo">🚀 极致丝滑</button>
+          <button type="button" class="stss-preset-btn" data-stss-preset="iframe-only">📊 仅管楼层</button>
+        </div>
+
+        <div class="stss-group">
+          <div class="stss-group-title">🎨 华丽主题 / 毛玻璃专项减负</div>
+          <div class="stss-row">
+            <label for="stss-blur-mode"><b>毛玻璃优化模式</b></label>
+            <select id="stss-blur-mode" class="stss-select">
+              <option value="scroll">仅滚动时暂降（保颜值推荐）</option>
+              <option value="always">常驻轻玻璃替身（极致省显卡）</option>
+              <option value="off">保持原主题毛玻璃不动</option>
+            </select>
+          </div>
+          <label class="stss-check">
+            <input type="checkbox" id="stss-glass-tint">
+            <span>
+              降载毛玻璃时补一层通透暗底衬
+              <small class="stss-desc">防止部分纯透明毛玻璃主题在暂关模糊瞬间文字对比度偏低。</small>
+            </span>
+          </label>
+          <label class="stss-check">
+            <input type="checkbox" id="stss-layer-isolate">
+            <span>
+              背景立绘与正文图层硬隔离
+              <small class="stss-desc">修复 fixed 背景陷阱并独立合成 #chat 滚动层，滚正文不重绘两侧立绘。</small>
+            </span>
+          </label>
+          <label class="stss-check">
+            <input type="checkbox" id="stss-pause-anim">
+            <span>
+              滚动瞬间暂歇装饰动画（停滚自动恢复）
+              <small class="stss-desc">滑动正文时暂停流光边框、呼吸灯等循环动画，松手立刻还原。</small>
+            </span>
+          </label>
+          <label class="stss-check">
+            <input type="checkbox" id="stss-lighten-shadow">
+            <span>
+              滚动瞬间轻量化重阴影 / 外发光滤镜
+              <small class="stss-desc">消除每条消息框大半径 box-shadow 与 drop-shadow 拖帧，停滚即恢复。</small>
+            </span>
+          </label>
+          <div class="stss-row">
+            <label for="stss-scroll-delay">停滚恢复延迟：<b id="stss-scroll-delay-val">160</b> ms</label>
+            <input type="range" id="stss-scroll-delay" min="80" max="400" step="20" value="160">
+          </div>
+        </div>
+
+        <div class="stss-group">
+          <div class="stss-group-title">📊 长对话楼层与嵌入式状态栏 iframe 减负</div>
+          <label class="stss-check">
+            <input type="checkbox" id="stss-hibernate-iframes">
+            <span>
+              历史楼层状态栏 / 内嵌 iframe 智能休眠
+              <small class="stss-desc">只保留最新几楼实时渲染，旧楼折叠成轻量占位条，点击即可原地展开。</small>
+            </span>
+          </label>
+          <div class="stss-row">
+            <label for="stss-keep-recent">保留最新活跃楼层数：<b id="stss-keep-recent-val">2</b> 楼</label>
+            <input type="range" id="stss-keep-recent" min="1" max="8" step="1" value="2">
+          </div>
+          <label class="stss-check">
+            <input type="checkbox" id="stss-offscreen-skip">
+            <span>
+              屏幕外历史楼层跳过渲染（content-visibility）
+              <small class="stss-desc">长对话几十上百楼只渲染视野附近楼层，自动豁免最新 4 楼不闪屏。</small>
+            </span>
+          </label>
+          <label class="stss-check">
+            <input type="checkbox" id="stss-iframe-guard">
+            <span>
+              滚动期间防止状态栏 iframe 抢滚轮焦点
+              <small class="stss-desc">解决鼠标滚轮划过状态栏突然“卡一下 / 滚不动”的粘滞感。</small>
+            </span>
+          </label>
+          <label class="stss-check">
+            <input type="checkbox" id="stss-show-fps">
+            <span>
+              右下角显示实时 FPS 与状态小胶囊
+              <small class="stss-desc">调试验证优化前后帧率对比用，平时可关。</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="stss-actions">
+          <button type="button" id="stss-btn-scan">🔍 主题与页面卡顿体检</button>
+          <button type="button" id="stss-btn-hibernate">🌙 立即休眠旧楼</button>
+          <button type="button" id="stss-btn-restore">🔄 全部还原状态栏</button>
+        </div>
+
+        <div id="stss-diag-output" class="stss-diag">点击「🔍 主题与页面卡顿体检」，查看当前主题毛玻璃数量、楼层与状态栏 iframe 占用情况。</div>
+      </div>
+    </div>
+  </div>
+</div>
